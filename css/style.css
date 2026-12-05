@@ -216,10 +216,15 @@ body {
 /* =========================================
    キャッチコピー
    ========================================= */
+/* 下の区切り線はなし（2026-12-05）。ギャラリーとの間は、このまとまりの下の余白 110px だけでとる */
 .message {
   padding: 110px 20px;
   text-align: center;
-  border-bottom: 1px solid var(--color-line);
+}
+
+/* トップのギャラリーは、上の余白なし（PC）。キャッチコピーの上下の余白（110px）とそろう */
+.gallery--home {
+  padding-top: 0;
 }
 
 .message__text {
@@ -638,10 +643,10 @@ body {
 }
 
 /* ---- 5. Flow（当日までの流れ） ---- */
+/* 上下の区切り線はなし（2026-12-05）。上下の余白も持たせず、
+   前後のまとまり（紹介文・ギャラリー・Contact など）の余白で間をとる */
 .flow {
-  padding: 100px 20px;
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
+  padding: 0 20px;
 }
 
 .flow .heading {
@@ -769,7 +774,7 @@ body {
   }
 
   .flow {
-    padding: 64px 20px;
+    padding: 0 20px;
   }
 
   .flow__sub {
@@ -1017,11 +1022,6 @@ body {
   color: #777;
 }
 
-/* ---- Flow の枠で「上の線だけ」にする ---- */
-.flow--open {
-  border-bottom: none;
-}
-
 /* ---- Recommend：番号なしで細い線で区切る ---- */
 .recommend-list__item {
   padding: 22px 0;
@@ -1037,8 +1037,9 @@ body {
 }
 
 /* ---- Before / After ---- */
+/* Recommend と Menu の間。上下とも 100px あける */
 .before-after {
-  padding: 0 20px 100px;
+  padding: 100px 20px;
 }
 
 .before-after__figure {
@@ -1092,7 +1093,7 @@ body {
   }
 
   .before-after {
-    padding: 0 20px 64px;
+    padding: 64px 20px;
   }
 
   .menu-notes {
@@ -1104,11 +1105,6 @@ body {
    Shooting ページ（shooting.html）
    ※Works は Wedding の Hair Style と同じクラスです
    ========================================= */
-
-/* ---- Contact の上に区切り線 ---- */
-.wedding-contact--line {
-  border-top: 1px solid var(--color-line);
-}
 
 .contact-lead {
   margin-bottom: 32px;
@@ -1308,8 +1304,9 @@ body {
 }
 
 /* ---- License ---- */
+/* Career のすぐ下に 100px あける（下は Contact ボタンの余白 100px で間をとる） */
 .license {
-  padding: 0 20px 100px;
+  padding: 100px 20px 0;
 }
 
 /* 見出しと「資格」の間は Career（.flow）と同じ間隔に */
@@ -1335,7 +1332,7 @@ body {
   }
 
   .license {
-    padding: 0 20px 64px;
+    padding: 64px 20px 0;
   }
 }
 
@@ -1558,12 +1555,19 @@ body {
    Wedding ページ：並び順の変更（2026-11-27）
    メイン写真 → Flow → Hair Style → 紹介文 → Contact
    ========================================= */
-/* Flow をメイン写真のすぐ下に置くので、上にすき間をあける */
+/* Flow はメイン写真のすぐ下。メイン写真には下の余白がないので、ここで 100px あける
+   （Hair Style との間は .wedding-hair--after-flow の 100px） */
 .wedding-flow {
-  margin-top: 100px;
+  padding-top: 100px;
 }
 
-/* Flow の下線のすぐ下にギャラリーが来るので、上にすき間をあける */
+/* 「当日までの流れ」と「01 お問い合わせ」の間を詰める（2026-12-05）
+   1つ目のステップの上の余白をなくして、PC 60px／スマホ 40px（.flow__sub の下の余白だけ）にする */
+.wedding-flow .flow__item:first-child {
+  padding-top: 0;
+}
+
+/* Flow（Eyelash では Menu）のすぐ下にギャラリーが来るので、上にすき間をあける */
 .wedding-hair--after-flow {
   padding-top: 100px;
 }
@@ -1579,7 +1583,7 @@ body {
 
 @media (max-width: 768px) {
   .wedding-flow {
-    margin-top: 64px;
+    padding-top: 64px;
   }
 
   .wedding-hair--after-flow {
