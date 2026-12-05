@@ -153,7 +153,24 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ===== スクロールでふわっと表示 =====
-const fadeTargets = document.querySelectorAll('.message__text, .heading, .gallery__list li, .wedding-intro__text, .flow__item, .menu-list__item, .notice__box, .recommend-list__item, .before-after__figure, .price-col, .career-list__row');
+// ページ名とメイン写真は、開いたときからすぐ見えるように、ふわっとさせない
+const fadeTargets = document.querySelectorAll([
+  // 全ページ共通：見出し・紹介文・ギャラリー・Contact ボタン（＋そのまわりの添え書き）
+  '.message__text', '.heading', '.gallery__list li', '.wedding-intro__text', '.wedding-contact',
+  // 見出しの下の小さい日本語（当日までの流れ など）と、小見出し（Eyelash / Eyebrow など）
+  // ※price の小見出しは、まわりの料金のまとまりごとふわっとするので入れない
+  '.flow__sub', '.gallery .sub-heading', '.flow .sub-heading',
+  // Flow・メニュー・注意書き
+  '.flow__item', '.menu-list__item', '.notice__box', '.menu-notes',
+  // Make Lesson
+  '.recommend-list__item', '.recommend-note', '.before-after__figure',
+  // price
+  '.price-col', '.price-note', '.price-links',
+  // About
+  '.profile__name', '.profile__en', '.profile__text', '.career-list__row',
+  // Contact のフォーム
+  '.form__row', '.form__group-note', '.form__submit'
+].join(', '));
 fadeTargets.forEach((el) => el.classList.add('fade'));
 
 const observer = new IntersectionObserver((entries) => {

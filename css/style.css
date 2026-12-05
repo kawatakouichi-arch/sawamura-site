@@ -330,6 +330,15 @@ body {
   transform: none;
 }
 
+/* 「動きを減らす」設定の人には、ふわっとさせずに最初から表示する（スライドショーと同じ考え方） */
+@media (prefers-reduced-motion: reduce) {
+  .fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* =========================================
    拡大表示
    ========================================= */
@@ -1373,12 +1382,13 @@ body {
   font-size: 14px;
 }
 
-/* 項目名・チェックボックスの文字・注意書きは、サイト全体と同じしっぽり明朝
-   （入力欄の中の文字と例文は、入力しやすいようにゴシックのまま） */
+/* 項目名・チェックボックスの文字・注意書き・入力欄の中の文字と例文は、
+   ほかのページと同じしっぽり明朝（2026-12-05 に入力欄も明朝にそろえた） */
 .form__label,
 .form__checks,
 .form__hint,
-.form__group-note {
+.form__group-note,
+.form__input {
   font-family: "Shippori Mincho", serif;
   letter-spacing: .04em;
 }
@@ -1403,7 +1413,6 @@ body {
   padding: 0 12px;
   border: 1px solid #ddd;
   border-radius: 0;
-  font: inherit;
   font-size: 14px;
   color: var(--color-text);
   background: var(--color-bg);
@@ -1580,11 +1589,6 @@ body {
   .wedding-contact--after-intro {
     padding-top: 40px;
   }
-}
-
-/* ---- Eyelash ページ：Lash Lift の仮置き（写真が届くまで。2026-11-27） ---- */
-.gallery__list--wide .ph {
-  aspect-ratio: 3 / 2;
 }
 
 /* ---- Eyelash ページ：ギャラリーを Contact ボタンのすぐ上に置いたとき（2026-11-27）
