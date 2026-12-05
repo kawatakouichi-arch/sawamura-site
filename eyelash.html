@@ -11,7 +11,7 @@
   <!-- フォント（index.html と同じ） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Shippori+Mincho&family=Zen+Old+Mincho&family=Klee+One&family=Zen+Maru+Gothic:wght@300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Shippori+Mincho:wght@400;600&family=Zen+Old+Mincho&family=Klee+One&family=Zen+Maru+Gothic:wght@300&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -47,7 +47,6 @@
     <!-- ===== 1. ページ名 ===== -->
     <section class="page-title">
       <h1 class="page-title__en page-title__en--long">Eyelash &amp; Eyebrow</h1>
-      <p class="page-title__ja">まつ毛エクステ・まつ毛パーマ・眉毛</p>
     </section>
 
     <!-- ===== 2. メイン写真（Wedding と同じ） ===== -->
@@ -55,50 +54,37 @@
       <img src="img/eyelash/eyelash-main.jpg" alt="まつ毛エクステの仕上がり">
     </section>
 
-    <!-- ===== 3. 紹介文＋資格 ===== -->
+    <!-- ===== 3. 紹介文 ===== -->
     <section class="wedding-intro">
       <p class="wedding-intro__text">
-        マツエク初心者さんにも安心<br>
-        ナチュラルメイクに合う、<br class="sp-br">自まつ毛のようなまつ毛エクステ<br>
-        カウンセリングで、<br class="sp-br">ライフスタイルに合うデザインを一緒に考えます
-      </p>
-      <p class="intro-note">
-        美容師免許／管理美容師免許／<br class="sp-br">アイラッシュエクステンション協会 技術検定一級<br>
-        parisienne lash lift・<br class="sp-br">HOLLYWOOD BROW LIFT ディプロマ取得
+        マツエク・まつ毛パーマ初心者さんにも安心<br>
+        自まつ毛のようなまつ毛エクステ・まつ毛パーマ<br>
+        しっかりとしたヒアリングで、<br class="sp-br">ライフスタイルに合うデザインをご提案します
       </p>
     </section>
 
-    <!-- ===== 4. Gallery（クリックで拡大） ===== -->
-    <section class="gallery wedding-hair">
-      <h2 class="heading"><span>Gallery</span></h2>
-
-      <!-- Eyelash：3列×3段・横長3:2 -->
-      <h3 class="sub-heading">Eyelash</h3>
-      <ul class="gallery__list gallery__list--wide">
-        <li><button><img src="img/eyelash/lash-01.jpg" alt="まつ毛エクステ 1" loading="lazy"></button></li>
-        <li><button><img src="img/eyelash/lash-02.jpg" alt="まつ毛エクステ 2" loading="lazy"></button></li>
-        <li><button><img src="img/eyelash/lash-03.jpg" alt="まつ毛エクステ 3" loading="lazy"></button></li>
-        <li><button><img src="img/eyelash/lash-04.jpg" alt="まつ毛エクステ 4" loading="lazy"></button></li>
-        <li><button><img src="img/eyelash/lash-05.jpg" alt="まつ毛エクステ 5" loading="lazy"></button></li>
-        <li><button><img src="img/eyelash/lash-06.jpg" alt="まつ毛エクステ 6" loading="lazy"></button></li>
-        <li><button><img src="img/eyelash/lash-07.jpg" alt="まつ毛エクステ 7" loading="lazy"></button></li>
-        <li><button><img src="img/eyelash/lash-08.jpg" alt="まつ毛エクステ 8" loading="lazy"></button></li>
-        <li><button><img src="img/eyelash/lash-09.jpg" alt="まつ毛エクステ 9" loading="lazy"></button></li>
-      </ul>
-
-      <!-- Eyebrow：3列×1段・縦長4:5（施術前後） -->
-      <h3 class="sub-heading">Eyebrow</h3>
-      <ul class="gallery__list">
-        <li><button><img src="img/eyelash/brow-01.jpg" alt="眉毛の施術前後 1" loading="lazy"></button></li>
-        <li><button><img src="img/eyelash/brow-02.jpg" alt="眉毛の施術前後 2" loading="lazy"></button></li>
-        <li><button><img src="img/eyelash/brow-03.jpg" alt="眉毛の施術前後 3" loading="lazy"></button></li>
-      </ul>
-    </section>
-
-    <!-- ===== 5. Menu（Wedding の Flow と同じ位置・幅） ===== -->
+    <!-- ===== 4. Menu（Wedding の Flow と同じ位置・幅） ===== -->
     <section class="flow">
       <h2 class="heading"><span>Menu</span></h2>
-      <p class="flow__sub">メニュー（すべて税込）</p>
+
+      <!-- Notice（Menu の見出しのすぐ下） -->
+      <div class="notice__box notice__box--in-menu">
+        <h3 class="heading heading--small"><span>Notice</span></h3>
+
+        <!-- 特に伝えたいこと（太字で一番上に） -->
+        <ul class="notice__list notice__list--strong">
+          <li>※アイブロウメニューは、2週間以上眉毛を整えずにお越しください。</li>
+          <li>※特にお肌が弱い方、赤みが出やすい方は、一度お早めにお試しください。</li>
+          <li>※前撮りや結婚式直前の施術は、4〜7日空けることをおすすめします。</li>
+        </ul>
+
+        <ul class="notice__list">
+          <li>・ウォータープルーフのアイメイク、アイブロウメイクは避けてお越しください。</li>
+          <li>・ハードコンタクトレンズの方は施術中に外していただきます。ケースをご用意ください。</li>
+          <li>・大切な日に備えて、一度お早めにお試しいただいた上で、一緒にデザインを決めていけたらうれしいです（おすすめは3ヶ月前）。</li>
+          <li>・目元にトラブルがある場合は、施術をお断りすることがあります。</li>
+        </ul>
+      </div>
 
       <div class="flow__list">
         <h3 class="sub-heading">Eyelash</h3>
@@ -119,6 +105,17 @@
           </li>
           <li class="menu-list__item">
             <div class="menu-list__head">
+              <h4 class="menu-list__name">他店エクステオフ</h4>
+              <span class="menu-list__price">¥500</span>
+            </div>
+            <p class="flow__text">毛やグルーが残っている場合は、オフしてからの施術となります（オフのみは¥2,000）。</p>
+          </li>
+        </ul>
+
+        <h3 class="sub-heading">Lash Lift</h3>
+        <ul class="menu-list">
+          <li class="menu-list__item">
+            <div class="menu-list__head">
               <h4 class="menu-list__name">パリジェンヌラッシュリフト</h4>
               <span class="menu-list__price">¥7,800</span>
             </div>
@@ -130,13 +127,6 @@
               <span class="menu-list__price">¥15,600</span>
             </div>
             <p class="flow__text">自まつ毛を根元から立ち上げた状態でエクステを付けるので、なじみやすく取れた部分も目立ちにくい。</p>
-          </li>
-          <li class="menu-list__item">
-            <div class="menu-list__head">
-              <h4 class="menu-list__name">他店エクステオフ</h4>
-              <span class="menu-list__price">¥500</span>
-            </div>
-            <p class="flow__text">毛やグルーが残っている場合は、オフしてからの施術となります（オフのみは¥2,000）。</p>
           </li>
         </ul>
 
@@ -160,24 +150,43 @@
       </div>
     </section>
 
-    <!-- ===== 6. Notice（ご来店の前に） ===== -->
-    <section class="notice">
-      <div class="notice__box">
-        <h2 class="heading heading--small"><span>Notice</span></h2>
-        <p class="flow__sub">ご来店の前に</p>
+    <!-- ===== 5. Gallery（クリックで拡大） ===== -->
+    <section class="gallery wedding-hair wedding-hair--after-flow">
+      <h2 class="heading"><span>Gallery</span></h2>
 
-        <ul class="notice__list">
-          <li>・ウォータープルーフのアイメイク、アイブロウメイクは避けてお越しください。</li>
-          <li>・ハードコンタクトレンズの方は施術中に外していただきます。ケースをご用意ください。</li>
-          <li>・アイブロウメニューは、2週間以上眉毛を整えずにお越しください。</li>
-          <li>・前撮りや結婚式の前は、施術から4〜7日空けるのがおすすめです。一度早めにお試しいただくと安心です（目安は3ヶ月前）。</li>
-          <li>・目元にトラブルがある場合は、施術をお断りすることがあります。</li>
-        </ul>
-      </div>
+      <!-- Eyelash：3列×3段・横長3:2 -->
+      <h3 class="sub-heading">Eyelash</h3>
+      <ul class="gallery__list gallery__list--wide">
+        <li><button><img src="img/eyelash/lash-01.jpg" alt="まつ毛エクステ 1" loading="lazy"></button></li>
+        <li><button><img src="img/eyelash/lash-02.jpg" alt="まつ毛エクステ 2" loading="lazy"></button></li>
+        <li><button><img src="img/eyelash/lash-03.jpg" alt="まつ毛エクステ 3" loading="lazy"></button></li>
+        <li><button><img src="img/eyelash/lash-04.jpg" alt="まつ毛エクステ 4" loading="lazy"></button></li>
+        <li><button><img src="img/eyelash/lash-05.jpg" alt="まつ毛エクステ 5" loading="lazy"></button></li>
+        <li><button><img src="img/eyelash/lash-06.jpg" alt="まつ毛エクステ 6" loading="lazy"></button></li>
+        <li><button><img src="img/eyelash/lash-07.jpg" alt="まつ毛エクステ 7" loading="lazy"></button></li>
+        <li><button><img src="img/eyelash/lash-08.jpg" alt="まつ毛エクステ 8" loading="lazy"></button></li>
+        <li><button><img src="img/eyelash/lash-09.jpg" alt="まつ毛エクステ 9" loading="lazy"></button></li>
+      </ul>
+
+      <!-- Lash Lift（まつ毛パーマ）：3列×1段・横長3:2（仮の写真。正式な写真が届いたら差し替え） -->
+      <h3 class="sub-heading">Lash Lift</h3>
+      <ul class="gallery__list gallery__list--wide">
+        <li><button><img src="img/eyelash/lift-01.jpg" alt="まつ毛パーマ 1" loading="lazy"></button></li>
+        <li><button><img src="img/eyelash/lift-02.jpg" alt="まつ毛パーマ 2" loading="lazy"></button></li>
+        <li><button><img src="img/eyelash/lift-03.jpg" alt="まつ毛パーマ 3" loading="lazy"></button></li>
+      </ul>
+
+      <!-- Eyebrow：3列×1段・縦長4:5（施術前後） -->
+      <h3 class="sub-heading">Eyebrow</h3>
+      <ul class="gallery__list">
+        <li><button><img src="img/eyelash/brow-01.jpg" alt="眉毛の施術前後 1" loading="lazy"></button></li>
+        <li><button><img src="img/eyelash/brow-02.jpg" alt="眉毛の施術前後 2" loading="lazy"></button></li>
+        <li><button><img src="img/eyelash/brow-03.jpg" alt="眉毛の施術前後 3" loading="lazy"></button></li>
+      </ul>
     </section>
 
-    <!-- ===== 7. Contact ボタン（Wedding と同じ）＋Instagram ===== -->
-    <section class="wedding-contact">
+    <!-- ===== 6. Contact ボタン（Wedding と同じ）＋Instagram ===== -->
+    <section class="wedding-contact wedding-contact--after-gallery">
       <a href="contact.html" class="btn">Contact</a>
       <p class="contact-note">
         施術例はInstagramでも

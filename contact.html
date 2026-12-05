@@ -6,12 +6,12 @@
   <!-- 作りかけの間は検索に載せない（公開するときにこの行を消す） -->
   <meta name="robots" content="noindex, nofollow">
   <title>Contact | sawamura yasuko hair&amp;make.</title>
-  <meta name="description" content="お問い合わせ。結婚式、前撮り、まつ毛・眉毛、メイクレッスン、お仕事のご依頼など、お気軽にお問い合わせください。">
+  <meta name="description" content="お問い合わせ。結婚式、前撮り・結婚写真、まつ毛・眉毛、メイクレッスン、お仕事のご依頼など、お気軽にお問い合わせください。">
 
   <!-- フォント（index.html と同じ） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Shippori+Mincho&family=Zen+Old+Mincho&family=Klee+One&family=Zen+Maru+Gothic:wght@300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Shippori+Mincho:wght@400;600&family=Zen+Old+Mincho&family=Klee+One&family=Zen+Maru+Gothic:wght@300&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -47,12 +47,11 @@
     <!-- ===== 1. ページ名＋ひとこと（メイン写真はなし） ===== -->
     <section class="page-title">
       <h1 class="page-title__en">Contact</h1>
-      <p class="page-title__ja">お問い合わせ</p>
     </section>
 
     <section class="wedding-intro contact-intro">
       <p class="wedding-intro__text">
-        結婚式、前撮り、まつ毛・眉毛、<br class="sp-br">メイクレッスン、お仕事のご依頼など<br>
+        結婚式、前撮り・結婚写真、まつ毛・眉毛、<br class="sp-br">メイクレッスン、お仕事のご依頼など<br>
         お気軽にお問い合わせください
       </p>
     </section>
@@ -69,7 +68,7 @@
             <p class="form__label" id="label-type">ご相談内容<span class="form__required">必須</span></p>
             <div class="form__checks" role="group" aria-labelledby="label-type">
               <label for="type-wedding"><input type="checkbox" id="type-wedding" name="type" value="結婚式">結婚式</label>
-              <label for="type-photo"><input type="checkbox" id="type-photo" name="type" value="前撮り">前撮り</label>
+              <label for="type-photo"><input type="checkbox" id="type-photo" name="type" value="前撮り・結婚写真">前撮り・結婚写真</label>
               <label for="type-eyelash"><input type="checkbox" id="type-eyelash" name="type" value="まつ毛・眉毛">まつ毛・眉毛</label>
               <label for="type-lesson"><input type="checkbox" id="type-lesson" name="type" value="メイクレッスン">メイクレッスン</label>
               <label for="type-shooting"><input type="checkbox" id="type-shooting" name="type" value="撮影のお仕事">撮影のお仕事</label>
@@ -98,8 +97,8 @@
           </div>
         </div>
 
-        <!-- 結婚式・前撮りの方向けの項目 -->
-        <p class="form__group-note">結婚式・前撮りの方は、わかる範囲でご記入ください</p>
+        <!-- 結婚式・前撮り・結婚写真の方向けの項目 -->
+        <p class="form__group-note">結婚式・前撮り・結婚写真の方は、<br class="sp-br">わかる範囲でご記入ください</p>
         <div class="form__group">
           <div class="form__row">
             <label class="form__label" for="date">日程</label>
@@ -107,7 +106,7 @@
           </div>
 
           <div class="form__row">
-            <label class="form__label" for="venue">会場名</label>
+            <label class="form__label" for="venue">エリア（会場名）</label>
             <input class="form__input" type="text" id="venue" name="venue">
           </div>
 

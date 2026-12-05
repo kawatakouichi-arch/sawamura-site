@@ -515,14 +515,18 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px 20px;   /* 最低限の上下余白（画面が小さいとき用） */
+    padding: 40px 20px;
+    /* 最低限の上下余白（画面が小さいとき用） */
     min-height: calc(100svh - var(--header-h, 80px) - 100vw * 656 / 1166);
   }
 
   .message__text {
-    line-height: 3.2;   /* スマホのキャッチコピーの行間 */
-    width: 100%;        /* 枠いっぱいの幅にして、1行が途中で折り返さないようにする */
-    word-break: keep-all; /* 万一入りきらなくても、言葉の途中では折り返さない */
+    line-height: 3.2;
+    /* スマホのキャッチコピーの行間 */
+    width: 100%;
+    /* 枠いっぱいの幅にして、1行が途中で折り返さないようにする */
+    word-break: keep-all;
+    /* 万一入りきらなくても、言葉の途中では折り返さない */
   }
 
   /* スマホのメイン写真：写真そのままの比率（1166×656）で表示 */
@@ -635,6 +639,11 @@ body {
   margin-bottom: 14px;
 }
 
+/* 見出しのすぐ下に小さい説明（.flow__sub）がないときは、見出しと中身の間を広げる（14px＋46px＝ほかの見出しと同じ60px） */
+.flow .heading + .flow__list {
+  margin-top: 46px;
+}
+
 .flow__sub {
   margin-bottom: 60px;
   text-align: center;
@@ -716,7 +725,7 @@ body {
 /* ---- Wedding ページ：スマホ（768px以下） ---- */
 @media (max-width: 768px) {
   .page-title {
-    padding: 40px 20px 32px;
+    padding: 10px 20px 32px;
   }
 
   .page-title__en {
@@ -789,16 +798,6 @@ body {
      Wedding ページと同じクラスを使い回しています
    ========================================= */
 
-/* ---- 紹介文の下の資格（小さく） ---- */
-.intro-note {
-  margin-top: 40px;
-  font-family: "Shippori Mincho", serif;
-  font-size: 12px;
-  letter-spacing: .05em;
-  line-height: 2;
-  color: var(--color-light);
-}
-
 /* ---- 小見出し（Eyelash / Eyebrow） ---- */
 .sub-heading {
   margin-bottom: 24px;
@@ -811,8 +810,8 @@ body {
 }
 
 /* ギャラリー・メニューで、2つ目の小見出しの上をあける */
-.gallery__list + .sub-heading,
-.menu-list + .sub-heading {
+.gallery__list+.sub-heading,
+.menu-list+.sub-heading {
   margin-top: 60px;
 }
 
@@ -850,7 +849,8 @@ body {
   font-family: "Shippori Mincho", serif;
   font-size: 16px;
   font-weight: normal;
-  letter-spacing: .04em;   /* カタカナがバラバラに見えないよう、字間はせまめ */
+  letter-spacing: .04em;
+  /* カタカナがバラバラに見えないよう、字間はせまめ */
   color: #555;
 }
 
@@ -914,12 +914,14 @@ body {
 }
 
 .notice__list {
-  font-family: "Shippori Mincho", serif;  /* サイトの雰囲気に合わせて明朝体に */
+  font-family: "Shippori Mincho", serif;
+  /* サイトの雰囲気に合わせて明朝体に */
   font-size: 13px;
   line-height: 2;
   letter-spacing: .04em;
   color: #777;
-  word-break: auto-phrase;  /* 対応ブラウザでは、言葉の途中で改行しにくくする */
+  word-break: auto-phrase;
+  /* 対応ブラウザでは、言葉の途中で改行しにくくする */
 }
 
 .notice__list li {
@@ -928,7 +930,7 @@ body {
   /* 「・」の2行目以降を字下げ */
 }
 
-.notice__list li + li {
+.notice__list li+li {
   margin-top: 8px;
 }
 
@@ -959,18 +961,13 @@ body {
     letter-spacing: .08em;
   }
 
-  .intro-note {
-    margin-top: 32px;
-    font-size: 11px;
-  }
-
   .sub-heading {
     margin-bottom: 16px;
     font-size: 16px;
   }
 
-  .gallery__list + .sub-heading,
-  .menu-list + .sub-heading {
+  .gallery__list+.sub-heading,
+  .menu-list+.sub-heading {
     margin-top: 40px;
   }
 
@@ -1000,12 +997,11 @@ body {
    ※Wedding・Eyelash ページと同じクラスを使い回しています
    ========================================= */
 
-/* ---- 紹介文の下の説明（13px・#777） ---- */
-.intro-desc {
-  max-width: 560px;
-  margin: 40px auto 0;
+/* ---- Recommend の一番下のひと言（13px・#777。2026-11-27） ---- */
+.recommend-note {
+  margin-top: 40px;
+  text-align: center;
   font-family: "Shippori Mincho", serif;
-  /* すぐ上の紹介文と同じしっぽり明朝 */
   font-size: 13px;
   letter-spacing: .05em;
   line-height: 2.2;
@@ -1071,9 +1067,8 @@ body {
 
 /* ---- Make Lesson ページ：スマホ（768px以下） ---- */
 @media (max-width: 768px) {
-  .intro-desc {
+  .recommend-note {
     margin-top: 32px;
-    text-align: left;
   }
 
   /* PCだけで改行する <br>（スマホでは文章をそのまま流して、1〜2文字だけ次の行に落ちないようにする） */
@@ -1546,5 +1541,90 @@ body {
   .btn-submit {
     width: 100%;
     min-width: 0;
+  }
+}
+
+
+/* =========================================
+   Wedding ページ：並び順の変更（2026-11-27）
+   メイン写真 → Flow → Hair Style → 紹介文 → Contact
+   ========================================= */
+/* Flow をメイン写真のすぐ下に置くので、上にすき間をあける */
+.wedding-flow {
+  margin-top: 100px;
+}
+
+/* Flow の下線のすぐ下にギャラリーが来るので、上にすき間をあける */
+.wedding-hair--after-flow {
+  padding-top: 100px;
+}
+
+/* 紹介文はギャラリーの下・Contact ボタンの上。すき間が広くなりすぎないように詰める */
+.wedding-intro--end {
+  padding: 0 20px;
+}
+
+.wedding-contact--after-intro {
+  padding-top: 56px;
+}
+
+@media (max-width: 768px) {
+  .wedding-flow {
+    margin-top: 64px;
+  }
+
+  .wedding-hair--after-flow {
+    padding-top: 64px;
+  }
+
+  .wedding-contact--after-intro {
+    padding-top: 40px;
+  }
+}
+
+/* ---- Eyelash ページ：Lash Lift の仮置き（写真が届くまで。2026-11-27） ---- */
+.gallery__list--wide .ph {
+  aspect-ratio: 3 / 2;
+}
+
+/* ---- Eyelash ページ：ギャラリーを Contact ボタンのすぐ上に置いたとき（2026-11-27）
+   ギャラリーの下の余白（PC 120px／スマホ 80px）だけで間をとる ---- */
+.wedding-contact--after-gallery {
+  padding-top: 0;
+}
+
+/* ---- Eyelash ページ：Notice の一番上の「特に伝えたいこと」（太字。2026-11-27）
+   しっぽり明朝の 600（太字）は、各ページの <head> の Google Fonts で読み込んでいる ---- */
+.notice__list--strong {
+  margin-bottom: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.notice__list--strong li {
+  padding-left: 1em;
+  text-indent: -1em;
+  /* 「※」の2行目以降を字下げ */
+}
+
+/* ---- Eyelash ページ：「ご来店の前に」を Menu の見出しのすぐ下に置く（2026-11-27） ---- */
+.notice__box--in-menu {
+  margin: 40px auto 56px;
+}
+
+.notice__box--in-menu .heading--small {
+  margin-bottom: 28px;
+}
+
+/* 箱の中の「Notice」は上の線なし（Menu の見出しと区別する） */
+.notice__box--in-menu .heading--small span {
+  padding-top: 0;
+  border-top: none;
+}
+
+@media (max-width: 768px) {
+  .notice__box--in-menu {
+    margin: 32px auto 40px;
   }
 }
