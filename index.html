@@ -46,13 +46,14 @@
   <main>
     <!-- ===== メイン写真（3秒ごとに切り替わるスライドショー） =====
          is-active が付いている写真が表示されます。切り替えは js/main.js
-         is-top が付いている写真は、PCのとき上寄りで切り取ります -->
+         is-top が付いている写真は、PCのとき上寄りで切り取ります
+         style="--sp-pos: ..." は、スマホ（縦長の枠）で写真の左右どこを見せるか（0%＝左はし、50%＝真ん中、100%＝右はし） -->
     <section class="hero">
-      <img src="img/main-hd.jpg" alt="ブライダルヘアメイクの様子" class="is-active">
-      <img src="img/home/hero-02.jpg" alt="花飾りを付けた和装の撮影ヘアメイク" class="is-top">
-      <img src="img/home/hero-03.jpg" alt="笑顔の新郎新婦" class="is-top">
+      <img src="img/main-hd.jpg" alt="ブライダルヘアメイクの様子" class="is-active" style="--sp-pos: 8%">
+      <img src="img/home/hero-06.jpg" alt="壁の前に並ぶ新郎新婦">
+      <img src="img/home/hero-03.jpg" alt="笑顔の新郎新婦" class="is-top" style="--sp-pos: 20%">
       <img src="img/home/hero-04.jpg" alt="森の中の和装の二人">
-      <img src="img/home/hero-05.jpg" alt="髪にグリーンを飾るヘアメイクの手元" class="is-top">
+      <img src="img/home/hero-05.jpg" alt="髪にグリーンを飾るヘアメイクの手元" class="is-top" style="--sp-pos: 90%">
     </section>
 
     <!-- ===== キャッチコピー ===== -->

@@ -522,16 +522,14 @@ body {
   }
 
 
-  /* スマホ：ヘッダー＋写真＋キャッチコピーを1画面に収める */
-  /* キャッチコピーの枠を「画面の残り全部」に広げて、
-     ヘッダー＋写真＋キャッチコピーでちょうど画面1枚にする */
+  /* スマホ：ヘッダー＋写真＋キャッチコピーを1画面に収める（2026-12-18 に縦長の写真に変更）
+     キャッチコピーは文字の高さ＋上下 40px。写真は「画面の高さ − ヘッダー − キャッチコピー」の
+     残りの高さいっぱいにする（--header-h と --message-h は main.js が測って入れる） */
   .message {
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 40px 20px;
-    /* 最低限の上下余白（画面が小さいとき用） */
-    min-height: calc(100svh - var(--header-h, 80px) - 100vw * 656 / 1166);
   }
 
   .message__text {
@@ -543,12 +541,17 @@ body {
     /* 万一入りきらなくても、言葉の途中では折り返さない */
   }
 
-  /* スマホのメイン写真：写真そのままの比率（1166×656）で表示 */
+  /* スマホのメイン写真：残りの高さいっぱいの縦長の枠（横長の写真は左右を切り取る） */
   .hero .ph--hero,
   .hero {
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 1166 / 656;
+    height: calc(100svh - var(--header-h, 60px) - var(--message-h, 240px));
+    min-height: 320px;
+    aspect-ratio: auto;
+  }
+
+  /* 写真ごとに、左右のどこを見せるかを index.html の style="--sp-pos: ..." で決める（ないときは真ん中） */
+  .hero img {
+    object-position: var(--sp-pos, 50%) center;
   }
 
   .gallery {
