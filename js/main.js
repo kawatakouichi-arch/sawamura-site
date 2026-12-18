@@ -13,19 +13,21 @@ const sizeObserver = new ResizeObserver(setHeaderHeight);
 sizeObserver.observe(header);
 if (message) sizeObserver.observe(message);
 
-// ===== トップのメイン写真：3秒ごとのスライドショー =====
+// ===== 3秒ごとのスライドショー =====
+// トップのメイン写真（.hero）と、Make Lesson のレッスンの様子（.lesson-slides__frame）で使う
 // 表示中の写真から is-active を外して、次の写真に付けかえる（最後まで行ったら最初に戻る）
-const heroImages = document.querySelectorAll('.hero img');
 // 「動きを減らす」設定にしている人には、自動で切り替えない
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (heroImages.length > 1 && !reduceMotion) {
+document.querySelectorAll('.hero, .lesson-slides__frame').forEach((frame) => {
+  const images = frame.querySelectorAll('img');
+  if (images.length < 2 || reduceMotion) return;
   let current = 0;
   setInterval(() => {
-    heroImages[current].classList.remove('is-active');
-    current = (current + 1) % heroImages.length;
-    heroImages[current].classList.add('is-active');
+    images[current].classList.remove('is-active');
+    current = (current + 1) % images.length;
+    images[current].classList.add('is-active');
   }, 3000); // 3000ミリ秒 = 3秒
-}
+});
 
 // ===== トップのギャラリー：1枚ずつふわっと入れかわるスライドショー =====
 // 約2.5秒ごとに、9枚のうちどれか1枚を、まだ出ていない写真に入れかえる。
@@ -163,7 +165,7 @@ const fadeTargets = document.querySelectorAll([
   // Flow・メニュー・注意書き
   '.flow__item', '.menu-list__item', '.notice__box', '.menu-notes',
   // Make Lesson
-  '.recommend-list__item', '.recommend-note', '.before-after__figure',
+  '.recommend-list__item', '.recommend-note', '.lesson-slides__frame',
   // price
   '.price-col', '.price-note', '.price-links',
   // About

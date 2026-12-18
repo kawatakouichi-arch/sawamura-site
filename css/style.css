@@ -1036,37 +1036,35 @@ body {
   border-top: none;
 }
 
-/* ---- Before / After ---- */
+/* ---- レッスンの様子：写真3枚のスライドショー（2026-12-18。Before / After から差し替え） ---- */
 /* Recommend と Menu の間。上下とも 100px あける */
-.before-after {
+.lesson-slides {
   padding: 100px 20px;
 }
 
-.before-after__figure {
+/* 枠：縦長 3:4（写真の形に近い）。PC は最大 480px で中央。写真を重ねて置く */
+.lesson-slides__frame {
+  position: relative;
   max-width: 480px;
   margin: 0 auto;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
 }
 
-.before-after__figure img {
+/* 写真は枠いっぱいにトリミング。ふだんは透明で、is-active の写真だけ表示（トップのメイン写真と同じ） */
+.lesson-slides__frame img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  height: 100%;
   object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease;
 }
 
-/* 写真の下に左右に分けて小さく */
-.before-after__caption {
-  display: flex;
-  margin-top: 12px;
-  font-family: "Shippori Mincho", serif;
-  font-size: 12px;
-  letter-spacing: .1em;
-  color: var(--color-light);
-}
-
-.before-after__caption span {
-  flex: 1;
-  text-align: center;
+.lesson-slides__frame img.is-active {
+  opacity: 1;
 }
 
 /* ---- Menu の下の注意書き（・の字下げは Notice と同じ） ---- */
@@ -1092,7 +1090,7 @@ body {
     letter-spacing: .05em;
   }
 
-  .before-after {
+  .lesson-slides {
     padding: 64px 20px;
   }
 
@@ -1150,6 +1148,18 @@ body {
 /* 料金は少し大きく（18px） */
 .menu-list__price--lg {
   font-size: 18px;
+}
+
+/* メニューの一番最後（眉毛スタイリングの説明の下）の小さな「※tax in」（税込み。Eyelash ページ。2026-12-18）
+   1つだけ、目立たないように小さく薄い色で、左そろえで添える。「※」は Josefin Sans にないので明朝で出す */
+.menu-tax {
+  margin-top: 12px;
+  text-align: left;
+  font-family: var(--font-en), "Shippori Mincho", serif;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: .15em;
+  color: var(--color-light);
 }
 
 /* 料金に含まれるもの（小さく） */
@@ -1575,6 +1585,11 @@ body {
 /* 紹介文はギャラリーの下・Contact ボタンの上。すき間が広くなりすぎないように詰める */
 .wedding-intro--end {
   padding: 0 20px;
+}
+
+/* 紹介文が3つのまとまりに分かれているので、まとまりの間を少しあける（2026-12-18） */
+.wedding-intro--end .wedding-intro__text + .wedding-intro__text {
+  margin-top: 28px;
 }
 
 .wedding-contact--after-intro {
