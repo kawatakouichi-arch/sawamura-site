@@ -44,16 +44,21 @@
   </header>
 
   <main>
-    <!-- ===== メイン写真（3秒ごとに切り替わるスライドショー） =====
-         is-active が付いている写真が表示されます。切り替えは js/main.js
-         is-top が付いている写真は、PCのとき上寄りで切り取ります
-         style="--sp-pos: ..." は、スマホ（縦長の枠）で写真の左右どこを見せるか（0%＝左はし、50%＝真ん中、100%＝右はし） -->
-    <section class="hero">
-      <img src="img/main-hd.jpg" alt="ブライダルヘアメイクの様子" class="is-active" style="--sp-pos: 8%">
-      <img src="img/home/hero-06.jpg" alt="壁の前に並ぶ新郎新婦">
-      <img src="img/home/hero-03.jpg" alt="笑顔の新郎新婦" class="is-top" style="--sp-pos: 20%">
-      <img src="img/home/hero-04.jpg" alt="森の中の和装の二人">
-      <img src="img/home/hero-05.jpg" alt="髪にグリーンを飾るヘアメイクの手元" class="is-top" style="--sp-pos: 90%">
+    <!-- ===== メイン写真（3秒ごとに切り替わるスライドショー。2026-12-18 に縦長の写真9枚に変更） =====
+         スマホ：1枚ずつ、上から順に切り替わる（is-active が付いている写真が表示中）
+         PC：縦長の写真を3枚横に並べる。左・真ん中・右の順に1枚ずつ入れかわる（is-pc が付いている写真が表示中）
+             左の列＝1・4・7枚目、真ん中＝2・5・8枚目、右＝3・6・9枚目（列は js/main.js が決める）
+         切り替えは js/main.js -->
+    <section class="hero hero--portrait">
+      <img src="img/home/top-01.jpg" alt="テーブルの前に並ぶ新郎新婦" class="is-active is-pc">
+      <img src="img/home/top-02.jpg" alt="髪にグリーンと花を飾った花嫁の後ろ姿" class="is-pc">
+      <img src="img/home/top-03.jpg" alt="坂道で笑顔の新郎新婦" class="is-pc">
+      <img src="img/home/top-04.jpg" alt="階段の手すり越しの新郎新婦">
+      <img src="img/home/top-05.jpg" alt="神社の前に立つ白無垢の花嫁と新郎">
+      <img src="img/home/top-06.jpg" alt="夕暮れの水辺で向かい合う二人">
+      <img src="img/home/top-07.jpg" alt="ドレス姿で買い物かごを持つ花嫁">
+      <img src="img/home/top-08.jpg" alt="髪に花を飾る花嫁">
+      <img src="img/home/top-09.jpg" alt="白い花を飾ったまとめ髪の花嫁の後ろ姿">
     </section>
 
     <!-- ===== キャッチコピー ===== -->

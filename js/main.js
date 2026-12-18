@@ -18,14 +18,36 @@ if (message) sizeObserver.observe(message);
 // 表示中の写真から is-active を外して、次の写真に付けかえる（最後まで行ったら最初に戻る）
 // 「動きを減らす」設定にしている人には、自動で切り替えない
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// トップのPC用：写真を3列に分ける（1・4・7枚目＝左、2・5・8枚目＝真ん中、3・6・9枚目＝右）
+const portraitHero = document.querySelector('.hero--portrait');
+const heroColumns = [[], [], []];
+if (portraitHero) {
+  portraitHero.querySelectorAll('img').forEach((img, i) => {
+    img.style.setProperty('--col', i % 3);
+    heroColumns[i % 3].push(img);
+  });
+}
+
 document.querySelectorAll('.hero, .lesson-slides__frame').forEach((frame) => {
   const images = frame.querySelectorAll('img');
   if (images.length < 2 || reduceMotion) return;
   let current = 0;
+  let tick = 0;
   setInterval(() => {
+    // スマホ用：1枚ずつ順番に
     images[current].classList.remove('is-active');
     current = (current + 1) % images.length;
     images[current].classList.add('is-active');
+
+    // トップのPC用：左・真ん中・右の順に、その列の写真を次の1枚に入れかえる
+    if (frame === portraitHero) {
+      const column = heroColumns[tick % 3];
+      const shown = column.findIndex((img) => img.classList.contains('is-pc'));
+      column[shown].classList.remove('is-pc');
+      column[(shown + 1) % column.length].classList.add('is-pc');
+      tick++;
+    }
   }, 3000); // 3000ミリ秒 = 3秒
 });
 

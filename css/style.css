@@ -196,6 +196,8 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
+  /* 上寄りで切り取る（頭や髪の上が切れないように。切れるぶんは主に下側になる） */
   opacity: 0;
   transition: opacity 1.2s ease;
   /* ふわっと切り替わる時間 */
@@ -205,11 +207,18 @@ body {
   opacity: 1;
 }
 
-/* PCのとき、is-top の写真は上寄りで切り取る（PCの枠はとても横長なので、真ん中だと頭や髪が切れやすい）
-   スマホは枠の形が写真に近いので、真ん中のまま */
+/* PCのとき：縦長の写真を3枚横に並べる（2026-12-18）
+   --col（0＝左、1＝真ん中、2＝右）は js/main.js が写真ごとに入れる。
+   表示中は is-pc が付いている写真（各列に1枚ずつ） */
 @media (min-width: 769px) {
-  .hero img.is-top {
-    object-position: center 20%;
+  .hero.hero--portrait img {
+    left: calc(var(--col, 0) * 100% / 3);
+    width: calc(100% / 3);
+    opacity: 0;
+  }
+
+  .hero.hero--portrait img.is-pc {
+    opacity: 1;
   }
 }
 
@@ -541,17 +550,12 @@ body {
     /* 万一入りきらなくても、言葉の途中では折り返さない */
   }
 
-  /* スマホのメイン写真：残りの高さいっぱいの縦長の枠（横長の写真は左右を切り取る） */
+  /* スマホのメイン写真：残りの高さいっぱいの縦長の枠。写真は1枚ずつ（is-active）切り替わる */
   .hero .ph--hero,
   .hero {
     height: calc(100svh - var(--header-h, 60px) - var(--message-h, 240px));
     min-height: 320px;
     aspect-ratio: auto;
-  }
-
-  /* 写真ごとに、左右のどこを見せるかを index.html の style="--sp-pos: ..." で決める（ないときは真ん中） */
-  .hero img {
-    object-position: var(--sp-pos, 50%) center;
   }
 
   .gallery {
