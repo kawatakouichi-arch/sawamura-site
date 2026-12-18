@@ -1080,6 +1080,11 @@ body {
   color: #777;
 }
 
+/* 「（プロ向けではありません）」だけ小さく（スマホでも1行に収めるため。2026-12-19） */
+.menu-notes__small {
+  font-size: 10px;
+}
+
 /* ---- Make Lesson ページ：スマホ（768px以下） ---- */
 @media (max-width: 768px) {
   .recommend-note {
